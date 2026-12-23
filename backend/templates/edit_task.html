@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chỉnh sửa công việc - CloudTask</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-card">
+
+        <h1>☁ CloudTask</h1>
+
+        <h2>Chỉnh sửa công việc</h2>
+
+        <p>Cập nhật thông tin công việc của bạn</p>
+
+        <form action="/tasks/edit/{{ task.id }}" method="POST">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label>Tên công việc</label>
+
+            <input type="text" name="title"
+                   value="{{ task.title }}"
+                   maxlength="200" required>
+
+            <br><br>
+
+            <label>Mô tả công việc</label>
+
+            <textarea name="description" rows="4">{{ task.description or '' }}</textarea>
+
+            <br><br>
+
+            <label>Hạn hoàn thành</label>
+
+            <input type="date" name="due_date"
+                   value="{{ task.due_date or '' }}">
+
+            <br><br>
+
+            <label>Trạng thái</label>
+
+            <select name="status">
+
+                {% if task.status == "pending" %}
+
+                <option value="pending" selected>
+                    Chưa hoàn thành
+                </option>
+
+                <option value="completed">
+                    Đã hoàn thành
+                </option>
+
+                {% else %}
+
+                <option value="pending">
+                    Chưa hoàn thành
+                </option>
+
+                <option value="completed" selected>
+                    Đã hoàn thành
+                </option>
+
+                {% endif %}
+
+            </select>
+
+            <br><br>
+
+            <button type="submit">Lưu thay đổi</button>
+
+        </form>
+
+        <br>
+
+        <p>
+            <a href="/">← Quay lại trang quản lý</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

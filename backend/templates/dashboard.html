@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý công việc - CloudTask</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header class="navbar">
+
+            <h1>☁ CloudTask</h1>
+
+            <div class="nav-user">
+
+                <p>Xin chào, {{ username }}!</p>
+
+                <form action="/logout" method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="btn-danger" type="submit">
+                        Đăng xuất
+                    </button>
+                </form>
+
+            </div>
+
+        </header>
+
+        <h2>Quản lý công việc</h2>
+
+        <p>Quản lý và theo dõi tiến độ công việc của bạn.</p>
+
+        <!-- THÊM CÔNG VIỆC -->
+
+        <div class="card">
+
+            <h3>Thêm công việc mới</h3>
+
+            <form class="task-form" action="/tasks/add" method="POST">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <label>Tên công việc</label>
+
+                <input type="text" name="title"
+                       placeholder="Nhập tên công việc..."
+                       maxlength="200" required>
+
+                <br><br>
+
+                <label>Mô tả công việc</label>
+
+                <textarea name="description" rows="3"
+                          placeholder="Nhập nội dung công việc..."></textarea>
+
+                <br><br>
+
+                <label>Hạn hoàn thành</label>
+
+                <input type="date" name="due_date">
+
+                <br><br>
+
+                <button type="submit">+ Thêm công việc</button>
+
+            </form>
+
+        </div>
+
+        <!-- DANH SÁCH CÔNG VIỆC -->
+
+        <div class="card">
+
+            <h3>Danh sách công việc</h3>
+
+            <div class="filters">
+
+                <a href="/?status=all">Tất cả</a>
+
+                <a href="/?status=pending">Chưa hoàn thành</a>
+
+                <a href="/?status=completed">Đã hoàn thành</a>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Tên công việc</th>
+                            <th>Mô tả</th>
+                            <th>Hạn hoàn thành</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for task in tasks %}
+
+                        <tr>
+
+                            <td>{{ loop.index }}</td>
+
+                            <td>{{ task.title }}</td>
+
+                            <td>{{ task.description or "" }}</td>
+
+                            <td>{{ task.due_date or "Chưa đặt hạn" }}</td>
+
+                            <td>
+
+                                {% if task.status == "completed" %}
+
+                                <span class="status status-completed">
+                                    Đã hoàn thành
+                                </span>
+
+                                {% else %}
+
+                                <span class="status status-pending">
+                                    Chưa hoàn thành
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <div class="actions">
+
+                                    <form action="/tasks/toggle/{{ task.id }}"
+                                          method="POST">
+
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                        {% if task.status == "pending" %}
+
+                                        <button class="btn-success" type="submit">
+                                            Hoàn thành
+                                        </button>
+
+                                        {% else %}
+
+                                        <button class="btn-secondary" type="submit">
+                                            Chưa hoàn thành
+                                        </button>
+
+                                        {% endif %}
+
+                                    </form>
+
+                                    <a class="btn" href="/tasks/edit/{{ task.id }}">
+                                        Sửa
+                                    </a>
+
+                                    <form action="/tasks/delete/{{ task.id }}"
+                                          method="POST"
+                                          onsubmit="return confirm('Bạn có chắc chắn muốn xóa công việc này không?');">
+
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                        <button class="btn-danger" type="submit">
+                                            Xóa
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="6">Chưa có công việc nào.</td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <p style="text-align:center; color:#64748b;">
+            CloudTask - Cloud Computing Project
+        </p>
+
+    </div>
+
+</body>
+</html>

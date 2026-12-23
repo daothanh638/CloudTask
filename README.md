@@ -1,0 +1,200 @@
+# CloudTask - Cloud Computing Project
+
+## 1. Giới thiệu
+
+CloudTask là ứng dụng web quản lý công việc cá nhân,
+được xây dựng phục vụ đồ án môn Cloud Computing.
+
+Ứng dụng giúp người dùng tạo, quản lý và theo dõi
+trạng thái công việc của mình.
+
+## 2. Công nghệ sử dụng
+
+- Frontend: HTML, CSS, JavaScript.
+- Backend: Python Flask.
+- Database: PostgreSQL 16.
+- ORM: SQLAlchemy.
+- Web Server: Gunicorn.
+- Container: Docker.
+- Container Orchestration: Docker Compose.
+- Security: Password Hashing, Session, CSRF Protection.
+- Source Control: GitHub.
+- Cloud Platform: Dự kiến sử dụng Render.
+
+## 3. Chức năng chính
+
+- Đăng ký tài khoản.
+- Đăng nhập và đăng xuất.
+- Thêm công việc.
+- Hiển thị danh sách công việc.
+- Chỉnh sửa công việc.
+- Xóa công việc.
+- Cập nhật trạng thái công việc.
+- Lọc công việc theo trạng thái.
+- Kiểm tra trạng thái hệ thống qua API /health.
+
+## 4. Kiến trúc hệ thống
+
+Browser
+   |
+   v
+Docker Container - Flask + Gunicorn
+   |
+   v
+SQLAlchemy + psycopg
+   |
+   v
+Docker Container - PostgreSQL
+   |
+   v
+Docker Volume - postgres_data
+
+## 5. Cấu trúc thư mục
+
+```text
+CloudTask/
+├── backend/
+│   ├── static/
+│   │   └── style.css
+│   ├── templates/
+│   │   ├── login.html
+│   │   ├── register.html
+│   │   ├── dashboard.html
+│   │   └── edit_task.html
+│   ├── app.py
+│   └── models.py
+├── .env.example
+├── .gitignore
+├── .dockerignore
+├── Dockerfile
+├── docker-compose.yml
+├── requirements.txt
+└── README.md
+```
+
+## 6. Yêu cầu môi trường
+
+- Docker Desktop.
+- Docker Compose.
+- Git.
+- Trình duyệt web.
+
+## 7. Hướng dẫn chạy ứng dụng
+
+### Bước 1: Tải mã nguồn
+
+Clone repository GitHub của dự án về máy.
+
+### Bước 2: Cấu hình biến môi trường
+
+Sao chép file .env.example thành file .env.
+
+Thay đổi mật khẩu database và SECRET_KEY
+bằng các giá trị bí mật riêng.
+
+Không đưa file .env lên GitHub.
+
+### Bước 3: Build và chạy ứng dụng
+
+```bash
+docker compose up -d --build
+```
+
+### Bước 4: Truy cập website
+
+http://localhost:8080
+
+### Bước 5: Kiểm tra trạng thái hệ thống
+
+http://localhost:8080/health
+
+Kết quả mong đợi:
+
+```json
+{
+    "database": "connected",
+    "status": "healthy"
+}
+```
+
+## 8. Các câu lệnh Docker
+
+Kiểm tra trạng thái container:
+
+```bash
+docker compose ps
+```
+
+Xem log ứng dụng:
+
+```bash
+docker compose logs web
+```
+
+Xem log database:
+
+```bash
+docker compose logs db
+```
+
+Theo dõi tài nguyên:
+
+```bash
+docker stats
+```
+
+Khởi động lại hệ thống:
+
+```bash
+docker compose restart
+```
+
+Dừng hệ thống:
+
+```bash
+docker compose down
+```
+
+## 9. Cơ sở dữ liệu
+
+Ứng dụng sử dụng hai bảng:
+
+- users: Lưu thông tin tài khoản người dùng.
+- tasks: Lưu thông tin công việc.
+
+Hai bảng có quan hệ một - nhiều (1:N).
+
+Dữ liệu PostgreSQL được lưu trữ bằng Docker Volume
+để duy trì dữ liệu khi container được tạo lại.
+
+## 10. Bảo mật
+
+- Mật khẩu được băm trước khi lưu vào database.
+- Thông tin bí mật được lưu trong biến môi trường.
+- Sử dụng Session để quản lý đăng nhập.
+- Sử dụng CSRF Token để bảo vệ biểu mẫu.
+- Người dùng chỉ được truy cập công việc của mình.
+- Không công khai cổng PostgreSQL.
+- Không đưa file .env lên GitHub.
+
+## 11. Triển khai Cloud
+
+Trạng thái: Chưa triển khai.
+
+Thông tin URL công khai, dịch vụ Cloud,
+monitoring và chi phí sẽ được cập nhật
+sau khi triển khai thành công.
+
+## 12. Thành viên nhóm
+
+| STT | Họ và tên | Mã sinh viên | Nhiệm vụ |
+|-----|-----------|--------------|----------|
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+| 4 | | | |
+| 5 | | | |
+
+## 13. Môn học
+
+Cloud Computing - Trường Đại học Việt Nhật (VJU).

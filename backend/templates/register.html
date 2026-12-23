@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký - CloudTask</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-card">
+
+        <h1>☁ CloudTask</h1>
+        <h2>Tạo tài khoản</h2>
+
+        <p>Quản lý công việc của bạn dễ dàng hơn</p>
+
+        <form action="/register" method="POST">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label>Tên đăng nhập</label>
+            <input type="text" name="username"
+                   placeholder="Nhập tên đăng nhập"
+                   maxlength="100" required>
+
+            <br><br>
+
+            <label>Email</label>
+            <input type="email" name="email"
+                   placeholder="Nhập địa chỉ email"
+                   maxlength="150" required>
+
+            <br><br>
+
+            <label>Mật khẩu</label>
+            <input type="password" name="password"
+                   placeholder="Nhập ít nhất 8 ký tự"
+                   minlength="8" required>
+
+            <br><br>
+
+            <label>Xác nhận mật khẩu</label>
+            <input type="password" name="confirm_password"
+                   placeholder="Nhập lại mật khẩu" required>
+
+            <br><br>
+
+            <button type="submit">Đăng ký</button>
+
+        </form>
+
+        <br>
+
+        <p>
+            Đã có tài khoản?
+            <a href="/login">Đăng nhập ngay</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

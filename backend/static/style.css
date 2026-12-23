@@ -1,0 +1,310 @@
+/* ==================== THIẾT LẬP CHUNG ==================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.6;
+    padding: 30px;
+}
+
+h1 {
+    color: #2563eb;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+hr {
+    border: none;
+    border-top: 1px solid #cbd5e1;
+    margin: 25px 0;
+}
+
+/* ==================== BIỂU MẪU ==================== */
+
+label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px #dbeafe;
+    }
+
+textarea {
+    resize: vertical;
+}
+
+/* ==================== NÚT BẤM ==================== */
+
+button,
+.btn {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+    button:hover,
+    .btn:hover {
+        background: #1d4ed8;
+        text-decoration: none;
+    }
+
+.btn-success {
+    background: #16a34a;
+}
+
+    .btn-success:hover {
+        background: #15803d;
+    }
+
+.btn-danger {
+    background: #dc2626;
+}
+
+    .btn-danger:hover {
+        background: #b91c1c;
+    }
+
+.btn-secondary {
+    background: #64748b;
+}
+
+    .btn-secondary:hover {
+        background: #475569;
+    }
+
+/* ==================== ĐĂNG NHẬP VÀ ĐĂNG KÝ ==================== */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #dbeafe, #eff6ff, #e0e7ff);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(30, 64, 175, 0.12);
+}
+
+    .auth-card h1,
+    .auth-card h2,
+    .auth-card p {
+        text-align: center;
+    }
+
+    .auth-card button {
+        width: 100%;
+    }
+
+/* ==================== THANH ĐIỀU HƯỚNG ==================== */
+
+.navbar {
+    background: #172554;
+    color: white;
+    padding: 18px 30px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+    .navbar h1 {
+        color: white;
+        margin: 0;
+    }
+
+    .navbar p {
+        margin: 0;
+    }
+
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* ==================== TRANG QUẢN LÝ ==================== */
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.task-form {
+    max-width: 700px;
+}
+
+/* ==================== BẢNG CÔNG VIỆC ==================== */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th {
+    background: #eff6ff;
+    color: #1e40af;
+    font-weight: 600;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr:hover td {
+    background: #f8fafc;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* ==================== TRẠNG THÁI ==================== */
+
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status-pending {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.status-completed {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* ==================== BỘ LỌC ==================== */
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+    .filters a {
+        padding: 8px 15px;
+        border-radius: 8px;
+        background: #f1f5f9;
+    }
+
+        .filters a:hover,
+        .filters a.active {
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+        }
+
+/* ==================== MÀN HÌNH NHỎ ==================== */
+
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .navbar {
+        padding: 15px;
+    }
+
+    th,
+    td {
+        padding: 10px;
+    }
+
+    .auth-card {
+        padding: 25px;
+    }
+}
