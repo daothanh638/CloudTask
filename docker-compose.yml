@@ -1,5 +1,6 @@
 services:
   web:
+    restart: unless-stopped
     build: .
     image: cloudtask:v1.0
     container_name: cloudtask-web
@@ -15,6 +16,7 @@ services:
         condition: service_healthy
 
   db:
+    restart: unless-stopped
     image: postgres:16
     container_name: cloudtask-db
 

@@ -9,6 +9,12 @@ from models import db, User, Task
 
 app = Flask(__name__)
 
+if os.environ.get("CLOUD_HTTPS") == "1":
+    from werkzeug.middleware.proxy_fix import ProxyFix
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=0, x_proto=1)
+    app.config["SESSION_COOKIE_SECURE"] = True
+
+
 app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
