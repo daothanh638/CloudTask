@@ -211,10 +211,6 @@ Cloud Computing - Trường Đại học Việt Nhật (VJU).
 - Thời gian dùng thử: 23/12/2026 - 26/12/2026.
 - Chi phí thuê máy chủ trong thời gian dùng thử: 0 VNĐ.
 
-Website được triển khai phục vụ buổi bảo vệ đồ án
-ngày 24/12/2026. Đường dẫn có thể ngừng hoạt động
-sau khi kết thúc buổi bảo vệ.
-
 ### Kiến trúc hệ thống
 
 Internet
@@ -267,9 +263,6 @@ Các công cụ giám sát:
 - RAM Database Container: 22.2 MiB.
 - Tổng RAM hai Container: 83.82 MiB.
 - Dung lượng ổ cứng đã sử dụng: 7%.
-
-Các thông số được đo tại thời điểm hệ thống
-có tải thấp, không phải kết quả kiểm thử tải lớn.
 
 ### Backup và Recovery
 
